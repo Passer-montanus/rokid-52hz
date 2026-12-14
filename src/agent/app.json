@@ -1,0 +1,16 @@
+{
+  "agentName": "52Hz",
+  "agentDesc": "鲸遇，问问鲸遇，或寻找同频。",
+  "agentPrompt": "当用户说“打开鲸遇”、“打开五十二赫兹”、“打开 52Hz”、“寻找心动的 Ta”或明确要求启动同名眼镜应用时，打开 52Hz。",
+  "pages": [
+    "pages/meet/index",
+    "pages/inbox/index"
+  ],
+  "permissions": [
+    "CAMERA",
+    "GEOLOCATION",
+    "INTERNET",
+    "RECORD_AUDIO"
+  ],
+  "lifetime": "scene"
+}

@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'none'; media-src 'none'; base-uri 'none'; form-action 'none'">
+<title>鲸遇 · 镜片交互</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:dark;--sea:#8ce3c5;--ink:#e7f3f3;--dim:#9cb2bd;--line:#263c48;--low:#10252f;--sky:#0b1922}
+body{margin:0;background:#07141d;color:var(--ink);font:15px/1.55 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif}
+main{max-width:1152px;padding:32px 40px 42px;margin:auto}
+header,.spread,.choices,nav,.keys{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+header,.spread{justify-content:space-between}
+header{padding:0 0 22px;border-bottom:1px solid var(--line)}
+h1,h2,p{margin:0} h1{font-size:23px;letter-spacing:.05em;font-weight:600;display:flex;gap:15px;align-items:center}
+h2{font-size:19px;line-height:1.4;font-weight:550}
+small,.note,summary{color:var(--dim);font-size:13px}
+.badge,.number{font:12px/1.4 ui-monospace,monospace;letter-spacing:.08em;color:var(--sea)}
+button,input,select{color:inherit;background:var(--low);border:1px solid transparent;font:inherit;padding:8px 13px;border-radius:8px}
+input,select{border-color:var(--line);max-width:100%}
+button,summary,select{cursor:pointer}
+button:hover,button:focus-visible,select:focus-visible,input:focus-visible{border-color:var(--sea);outline:none}
+button[aria-pressed="true"]{border-color:#499d8a;color:var(--sea);background:#143733}
+nav{padding:23px 0 18px} nav button{font-size:16px;padding:10px 21px}
+nav button .number{margin-right:9px}
+nav small{margin-left:auto}
+.columns{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(290px,1fr);gap:32px}
+.instrument{background:var(--sky);padding:18px 21px 22px;border:1px solid var(--line);border-radius:16px}
+.micro button{background:transparent;font-size:13px;padding:5px 9px}
+.micro{gap:4px}
+.stage{margin:16px 0 18px;min-height:386px;border:1px solid #233d44;background:radial-gradient(ellipse at 50% 95%,#10312b 0%,#060e13 72%);display:grid;place-items:center;border-radius:12px;padding:14px}
+#lens{touch-action:none;cursor:pointer;display:block;width:min(100%,480px);height:auto;image-rendering:pixelated;background:black;outline:1px solid #29483f}
+.keys{justify-content:center;flex-wrap:nowrap;gap:8px}
+.keys button{display:flex;gap:7px;justify-content:center;align-items:center;padding:10px 7px;flex:1;white-space:nowrap}
+kbd{font:12px ui-monospace,monospace;color:var(--dim)}
+.keys [data-key="Enter"]{background:var(--sea);color:#06221a;font-weight:600;flex:1.12}
+.keys [data-key="Enter"] kbd{color:#175b47}
+.layers{margin:22px 0 10px;gap:8px}
+.layers button{padding:6px 11px;font-size:14px}
+aside{padding:12px 0;min-width:0}
+aside>section+section{border-top:1px solid var(--line);margin-top:22px;padding-top:18px}
+.note{margin:7px 0 10px;line-height:1.7}
+#actions{display:grid;gap:7px;margin:14px 0 10px}
+#actions button{display:flex;width:100%;gap:9px;justify-content:space-between;text-align:left;align-items:center}
+#actions button small{font-size:12px;line-height:1.35;text-align:right}
+#actions button strong{font-weight:500}
+#actions button[aria-pressed=true] strong:before{content:'› ';color:var(--sea)}
+#summary{font-size:14px;color:#b2c6cf;min-height:44px}
+#edit{margin-top:12px}
+#edit input{min-width:110px;flex:1}
+#edit .choices{margin-top:9px}
+#edit button,#reset,#extra button{font-size:13px}
+#settings{display:grid;gap:14px}
+#settings label{font-size:14px}
+select{font-size:14px}
+input[type=range]{accent-color:var(--sea);width:100%;border:0;padding:0}
+[hidden]{display:none!important}
+footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;margin-top:24px;padding-top:16px;border-top:1px solid var(--line)}
+@media(max-width:860px){main{max-width:680px;padding:20px}.columns{grid-template-columns:1fr;gap:5px}.stage{min-height:0}nav small{display:none}}
+@media(max-width:540px){main{padding:15px 13px}.instrument{padding:12px 10px 14px}.stage{padding:9px 3px}h1{font-size:20px}h2{font-size:17px}nav{gap:5px}nav button{padding:8px 9px;font-size:14px;flex:1}.number,kbd{display:none}.keys{gap:5px}.keys button{font-size:14px}.micro button{font-size:12px;padding:4px 6px}header{gap:12px}.layers{margin-top:15px}}
+</style>
+</head>
+<body>
+<main>
+<header>
+  <h1><canvas id="brand" width="66" height="34" aria-hidden="true"></canvas>鲸遇 · 镜片交互</h1>
+  <span class="badge">v0.3　/　R3.20</span>
+</header>
+<nav aria-label="选择情境" id="modes"></nav>
+<div class="columns">
+  <div>
+    <section class="instrument">
+      <div class="spread">
+        <h2 id="screen">首页</h2>
+        <div class="choices micro" id="sizes" aria-label="镜片尺寸"></div>
+      </div>
+      <div class="stage">
+        <canvas id="lens" width="480" height="352" aria-label="镜片预览，可点选菜单项，也可用下方按键"></canvas>
+      </div>
+      <div class="keys" id="keys">
+        <button data-key="ArrowUp">上滑 <kbd>↑</kbd></button>
+        <button data-key="Enter">轻点 <kbd>Enter</kbd></button>
+        <button data-key="ArrowDown">下滑 <kbd>↓</kbd></button>
+        <button data-key="Backspace">双击 <kbd>Esc</kbd></button>
+      </div>
+    </section>
+    <div class="choices layers" id="layers" aria-label="按层预览"></div>
+    <p class="note">「初次引导」重置当前偏好。可在镜片上往返滑动，或交替按 ↑ ↓ 涨潮。频率页拖动或按 ← → 缩放。</p>
+  </div>
+  <aside>
+    <section>
+      <div class="spread"><h2>本层操作</h2><button id="reset">回首页</button></div>
+      <div id="actions" aria-live="polite"></div>
+      <p id="summary"></p>
+      <div id="extra" class="choices"></div>
+      <details id="edit">
+        <summary>试改选中项的名称</summary>
+        <div class="choices"><input id="word" aria-label="选中项名称" maxlength="6"><button id="restore">还原</button></div>
+        <p class="note">改动只在本页预览，刷新后还原。滑动可选择其他项。</p>
+      </details>
+    </section>
+    <section id="settings">
+      <div class="spread"><label for="source">个人读数</label><select id="source">
+        <option value="wearable">连续读数</option>
+        <option value="personal">普通档案</option>
+        <option value="public-replay">仅历史记录</option>
+      </select></div>
+      <div class="spread"><label for="issue">场景条件</label><select id="issue"></select></div>
+      <div id="score">
+        <div class="spread"><label for="margin">超过本人阈值</label><output id="points" for="margin">4 分</output></div>
+        <input type="range" id="margin" min="1" max="10" step="1" value="4">
+        <p class="note">调整后重看命中动效。点击不会开麦或记录。</p>
+      </div>
+      <p class="note" id="scope"></p>
+    </section>
+  </aside>
+</div>
+<footer><small>离线预览 · 不定位、不拍摄、不采音、不投送</small><small>共用镜片绘制和按键逻辑 · 听感与手势待真机验证</small></footer>
+</main>
+<script>
+/* INLINE */
+</script>
+</body>
+</html>

@@ -1,0 +1,9 @@
+node_modules/
+.env*
+.private/
+*.aix
+.aix/
+.DS_Store
+agent/configuration.js
+agent/lib/agora-aiui/rtm-vendor.js
+*.zip

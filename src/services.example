@@ -1,0 +1,21 @@
+# Only for the explicit device --cloud command. Save as .private/v03/services.env (mode 600).
+AGORA_APP_ID=
+AGORA_APP_CERTIFICATE=
+AGORA_AREA=CN
+AGORA_WHIP_BASE_URL=https://ap-webrtc-whip.ap.sd-rtn.com/
+CAPTION_CHROME_PATH=
+
+# Optional separate messaging and RTC projects. Set each pair together.
+AGORA_RTM_APP_ID=
+AGORA_RTM_APP_CERTIFICATE=
+AGORA_RTC_APP_ID=
+AGORA_RTC_APP_CERTIFICATE=
+
+# Only enable providers you have configured for this presentation.
+GEMINI_API_KEY=
+GEMINI_LIVE_MODEL=
+MINIMAX_LLM_URL=https://api.openai-next.com/v1/chat/completions
+MINIMAX_LLM_MODEL=MiniMax-M3
+MINIMAX_LLM_API_KEY=
+OPENER_TTS=event
+AGORA_TTS_PRESET=

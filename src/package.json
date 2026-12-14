@@ -1,0 +1,42 @@
+{
+  "name": "jingyu-52hz",
+  "version": "0.3.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "scripts": {
+    "configure": "node scripts/configure.mjs",
+    "models": "sh scripts/models.sh",
+    "profile": "node scripts/import-profile.mjs",
+    "archive": "node scripts/archive.mjs",
+    "start": "node scripts/stage-v03.mjs",
+    "pack": "node scripts/stage-v03.mjs --pack",
+    "test": "node --test --test-concurrency=4 tests/*.test.mjs",
+    "test:ink": "node --test tests/v03-ink.test.mjs",
+    "check": "npm test && npm run pack",
+    "field:check": "node scripts/field.mjs check",
+    "field:start": "node scripts/field.mjs start",
+    "field:stop": "node scripts/field.mjs stop",
+    "preference": "node scripts/preference.mjs",
+    "jingyu": "node scripts/jingyu.mjs",
+    "test:jingyu": "node --test tests/jingyu-e2e*.test.mjs",
+    "v03": "node scripts/stage-v03.mjs",
+    "device": "node scripts/stage-v03.mjs --device",
+    "test:v03": "node --test --test-concurrency=3 tests/v03-*.test.mjs tests/*stage*.test.mjs tests/lens-r320.test.mjs"
+  },
+  "dependencies": {
+    "@google/genai": "3.9.0",
+    "agora-agents": "2.12.0",
+    "agora-rtc-sdk-ng": "4.24.9",
+    "agora-rtm": "2.3.0",
+    "agora-token": "2.0.7",
+    "puppeteer-core": "25.18.1",
+    "ws": "8.23.1"
+  },
+  "devDependencies": {
+    "@yodaos-pkg/aix-cli": "0.13.0",
+    "prettier": "3.9.10"
+  }
+}

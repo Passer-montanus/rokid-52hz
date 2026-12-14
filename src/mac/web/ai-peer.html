@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="jingyu-panel" content="@@VIEW@@" />
+    <title>鲸遇 · AI 小屿</title>
+    <link rel="stylesheet" href="/ai-peer.css" />
+    <script type="module" src="/ai-peer.mjs"></script>
+  </head>
+  <body data-phase="loading">
+    <main>
+      <header class="top">
+        <div class="brand">
+          <svg aria-hidden="true" viewBox="0 0 48 48" fill="none">
+            <path
+              d="M24 32C21 19 6 26 4 10c10 0 16 2 20 10 5-8 10-10 20-10-3 16-16 9-20 22Z"
+              fill="currentColor"
+            />
+            <path d="M6 35q9 5 18 0t18 0" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" />
+          </svg>
+          <h1>鲸遇 · AI 小屿</h1>
+          <span class="badge">公开样本 · 模拟附近</span>
+        </div>
+        <button id="switch" type="button" role="switch" aria-checked="false" aria-label="自动接收" disabled>
+          <span>自动接收</span><span id="toggle-state">确认中</span><i aria-hidden="true"></i>
+        </button>
+      </header>
+      <p id="notice" role="alert" hidden></p>
+      <div class="surface">
+        <section class="scene" aria-labelledby="phase">
+          <svg class="seascape" viewBox="0 0 440 355" role="img" aria-label="月光下的小鲸和海岛">
+            <defs>
+              <linearGradient id="sky" x1="0" y1="0" x2="0.85" y2="1">
+                <stop stop-color="#143446" />
+                <stop offset="1" stop-color="#1a5660" />
+              </linearGradient>
+              <linearGradient id="sea" x1="0" y1="0" x2="0" y2="1">
+                <stop stop-color="#27767b" />
+                <stop offset="1" stop-color="#102e3b" />
+              </linearGradient>
+              <linearGradient id="moon" x1="0" y1="0" x2="0" y2="1">
+                <stop stop-color="#ffebc1" />
+                <stop offset="1" stop-color="#ffb480" />
+              </linearGradient>
+              <path id="spark" d="M0-6 1.5-1.5 6 0 1.5 1.5 0 6-1.5 1.5-6 0-1.5-1.5Z" />
+            </defs>
+            <path fill="url(#sky)" d="M0 0h440v355H0z" />
+            <g fill="#ebffff" opacity=".75">
+              <use href="#spark" x="68" y="83" />
+              <use href="#spark" x="388" y="64" />
+              <use href="#spark" x="248" y="38" />
+              <use href="#spark" x="199" y="98" />
+              <circle cx="111" cy="53" r="1.8" />
+              <circle cx="321" cy="45" r="2" />
+              <circle cx="30" cy="142" r="1.6" />
+              <circle cx="165" cy="29" r="1.3" />
+              <circle cx="406" cy="126" r="1.5" />
+              <circle cx="119" cy="120" r="2" />
+            </g>
+            <circle fill="#fec291" opacity=".07" cx="306" cy="154" r="96" />
+            <circle fill="#fec291" opacity=".1" cx="306" cy="154" r="78" />
+            <circle fill="url(#moon)" cx="306" cy="154" r="62" />
+            <path
+              d="M0 180 48 167l25 7 52-30 31 14 60 42H0ZM210 199l109-33 30 7 66-44 25 5v76H210Z"
+              fill="#285362"
+            />
+            <path fill="#173d4b" d="M0 156q48 7 93 26l76 20H0Zm191 48 98-23 34 7q63-36 117-26v42Z" />
+            <path d="M0 200h440v155H0z" fill="url(#sea)" />
+            <g stroke="#ffd4a4" stroke-width="3" opacity=".73" stroke-linecap="round">
+              <path d="M260 202h81m-97 7h83m-38 9h62m-93 8h45m-9 14h35m-46 19h21" />
+            </g>
+            <g stroke="#9edcd7" fill="none" opacity=".45" stroke-linecap="round" stroke-width="2">
+              <path d="M25 215h50m20 10h33m224 7h60M0 245h38m33 23h54m214-5h47m-21 23h28M25 290h31" />
+              <ellipse cx="185" cy="276" rx="98" ry="9" />
+              <path d="M49 275q15 28 141 27t126-23" />
+            </g>
+            <g class="whale">
+              <svg x="71" y="125" width="215" height="140" viewBox="0 0 46 30" shape-rendering="crispEdges">
+                <!-- Original Jingyu pixel art from whale.svg. -->
+                <path
+                  fill="#5bd9d0"
+                  d="M0 10h4v1h3v2h2v-3h2V8h4v4h-2v2h-2v5h4v-6h2v-3h3V8h4V7h10v1h4v2h3v3h2v3h2v6h-2v3h-4v2h-5v1H20v-1h-5v-2h-4v-2H8v-3H6v-4H3v-2H1z"
+                />
+                <path
+                  fill="#1b9297"
+                  d="M6 16h3v3h3v2h6v2h6v2h8v3H20v-1h-5v-2h-4v-2H8v-3H6zM16 23h4v2h6v3h-3v2h-4v-2h-2z"
+                />
+                <path fill="#dcfff5" d="M26 24h10v-1h6v-1h3v1h-2v2h-4v2h-5v1h-8zM23 10h3V9h7v1h-6v1h-4z" />
+                <path fill="#061c2a" d="M35 16h3v4h-3zM41 20h4v1h-4zM39 19h2v1h-2z" />
+                <path fill="#e8fff5" d="M35 16h1v1h-1z" />
+                <path fill="#f7a786" d="M31 20h4v1h-4z" />
+                <path
+                  fill="#87eae0"
+                  d="M28 5h-2V3h-3V1h4v1h1zM30 4V2h2V0h4v2h-3v2zM20 4h2v2h-2zM38 3h1v2h-1z"
+                />
+              </svg>
+            </g>
+          </svg>
+          <div class="summary" role="status">
+            <div class="status"><i></i><span id="connection">正在连接</span></div>
+            <h2 id="phase">正在查看状态</h2>
+            <p id="detail">获取小屿本次演示的状态。</p>
+          </div>
+        </section>
+        <section class="stage" aria-label="本次互动">
+          <div id="guide">
+            <h2 id="guide-title">等待眼镜发起同频</h2>
+            <p id="instruction">在眼镜上选择「同频演示」，配对成功后选择一种互动。</p>
+            <div class="route">
+              <svg viewBox="0 0 32 32" aria-hidden="true">
+                <rect x="3" y="6" width="26" height="20" rx="4" />
+                <path d="m4 8 10 8q2 1.5 4 0l10-8" />
+              </svg>
+              <div>
+                <h3>发送文字</h3>
+                <p id="text-route">声网 RTM 文字 · 模型由眼镜选择</p>
+              </div>
+            </div>
+            <div class="route">
+              <svg viewBox="0 0 32 32" aria-hidden="true">
+                <path d="M4 21v-5a12 12 0 0 1 24 0v5" />
+                <rect x="3" y="16" width="6" height="11" rx="2" />
+                <rect x="23" y="16" width="6" height="11" rx="2" />
+              </svg>
+              <div>
+                <h3>实时聊天</h3>
+                <p id="voice-route">声网 RTC 语聊 · 模型由眼镜选择</p>
+              </div>
+            </div>
+          </div>
+          <div id="session" hidden>
+            <div class="line">
+              <h2 id="channel"></h2>
+              <time id="countdown" hidden></time>
+            </div>
+            <section id="activity" aria-label="音频活动" hidden>
+              <div class="direction">
+                <strong>眼镜 → 小屿</strong
+                ><span class="meter" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span
+                ><span id="incoming"></span>
+              </div>
+              <div class="direction">
+                <strong>小屿 → 眼镜</strong
+                ><span class="meter" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span
+                ><span id="outgoing"></span>
+              </div>
+              <p>仅显示音频活动，实际听感由佩戴者确认。</p>
+            </section>
+            <div id="history" role="log" aria-label="本轮对话" aria-live="polite" tabindex="0"></div>
+            <p id="waiting" hidden></p>
+          </div>
+        </section>
+      </div>
+      <footer>
+        <span
+          ><svg viewBox="0 0 24 24" aria-hidden="true">
+            <path
+              d="m3 3 18 18M9 9v1a3 3 0 0 0 4 3m2-4V5a3 3 0 0 0-5.8-1M5 10a7 7 0 0 0 12 5m2-5v1m-7 6v4m-3 0h6"
+            /></svg
+          >自动回信和接听，不使用 Mac 麦克风</span
+        >
+        <span>关闭页面不会停止服务。请用上方开关停止自动接收。</span>
+      </footer>
+    </main>
+  </body>
+</html>

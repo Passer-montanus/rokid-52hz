@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>鲸遇 · 双端演示</title>
+    <link rel="stylesheet" href="/desk.css" />
+    <script type="module" src="/desk.mjs"></script>
+  </head>
+  <body>
+    <main>
+      <header>
+        <div class="brand">
+          <img src="/whale.svg" alt="" width="54" height="36" />
+          <h1>鲸遇</h1>
+        </div>
+        <div class="controls">
+          <strong>本机模拟 · 不采音</strong>
+          <button id="help" aria-expanded="false" aria-controls="guide">玩法</button>
+          <div class="sizes" role="group" aria-label="镜片尺寸">
+            <button data-height="352" aria-pressed="true">480 × 352</button>
+            <button data-height="168" aria-pressed="false">480 × 168</button>
+          </div>
+        </div>
+      </header>
+      <aside id="guide" hidden>
+        <p><b>先开启接收</b>在右侧开启接收配对。只有预绑定的两端能互动，分数不代表对方意愿。</p>
+        <p>
+          <b>再发声寻找</b>左侧轻点发声，命中后按住滑轨快速往返。小鲸跃起落水，就能写信或邀请语聊。
+        </p>
+        <p>
+          <b>打个招呼</b>在「模拟转写」选「提前说完」或「10
+          秒停下后出稿」，再选「只转文字」。自己看过原话，再选动作、确认投送。
+        </p>
+        <p>
+          <b>收到小信</b>点开看选项，方向键切换，回车确认，Esc
+          收起。同意后看原话和动作，方向键翻页。
+        </p>
+        <p>
+          <b>想聊一聊</b
+          >点「实时聊天」。右侧点开角落的小耳机，才看到邀请。可收起、拒绝，或同意后各自加入。
+        </p>
+        <p>取景、手环和附声均用合成样本。关闭演示请回终端按 Ctrl+C。</p>
+      </aside>
+      <section aria-label="两副眼镜">
+        <div><iframe title="发起端" id="sender" src="@@SENDER@@/"></iframe></div>
+        <div><iframe title="接收端" id="peer" src="@@PEER@@/"></iframe></div>
+      </section>
+    </main>
+  </body>
+</html>

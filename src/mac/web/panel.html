@@ -1,0 +1,33 @@
+<!doctype html>
+<html
+  lang="zh-CN"
+  data-role="@@ROLE@@"
+  data-mode="@@MODE@@"
+  data-source="@@SOURCE@@"
+  data-ink="@@INK@@"
+>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>鲸遇 · 眼镜模拟器</title>
+    <link rel="stylesheet" href="/panel.css" />
+    <script type="module" src="/panel.mjs"></script>
+  </head>
+  <body>
+    <main>
+      <header>
+        <div class="who">
+          <span id="letter"></span>
+          <h2 id="title"></h2>
+          <span id="state" role="status"></span>
+        </div>
+        <button class="link" id="power">退出</button>
+      </header>
+      <div id="lens" aria-label="镜片显示"></div>
+      <div id="actions"></div>
+      <div id="feedback" role="alert"></div>
+      <div id="hint"></div>
+      <section id="options"></section>
+    </main>
+  </body>
+</html>

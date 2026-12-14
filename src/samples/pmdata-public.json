@@ -1,0 +1,336 @@
+{
+  "dataset": "PMData: A Sports Logging Dataset",
+  "authors": "Vajira Thambawita et al. (2020)",
+  "doi": "https://doi.org/10.1145/3339825.3394926",
+  "source": "https://datasets.simula.no/pmdata/",
+  "license": "https://creativecommons.org/licenses/by/4.0/",
+  "changes": "Fitbit p01 and p02. Shared dates, main sleep minutes / 60, observed step sums per date, original resting BPM. Date-shifted by replay only.",
+  "sender": [
+    {
+      "date": "2020-02-07",
+      "restingBpm": 54.046916007995605,
+      "sleepHours": 5.666666666666667,
+      "steps": 8131
+    },
+    {
+      "date": "2020-02-08",
+      "restingBpm": 53.446539878845215,
+      "sleepHours": 7.083333333333333,
+      "steps": 14197
+    },
+    {
+      "date": "2020-02-09",
+      "restingBpm": 51.761281967163086,
+      "sleepHours": 6.316666666666666,
+      "steps": 8963
+    },
+    {
+      "date": "2020-02-10",
+      "restingBpm": 51.68393611907959,
+      "sleepHours": 5.45,
+      "steps": 15052
+    },
+    {
+      "date": "2020-02-11",
+      "restingBpm": 52.53243827819824,
+      "sleepHours": 5.983333333333333,
+      "steps": 10533
+    },
+    {
+      "date": "2020-02-12",
+      "restingBpm": 53.02101135253906,
+      "sleepHours": 5.633333333333334,
+      "steps": 10839
+    },
+    {
+      "date": "2020-02-13",
+      "restingBpm": 51.069740295410156,
+      "sleepHours": 5.5,
+      "steps": 13617
+    },
+    {
+      "date": "2020-02-14",
+      "restingBpm": 53.24045372009277,
+      "sleepHours": 4.116666666666666,
+      "steps": 7819
+    },
+    {
+      "date": "2020-02-15",
+      "restingBpm": 54.60454559326172,
+      "sleepHours": 7.05,
+      "steps": 6833
+    },
+    {
+      "date": "2020-02-16",
+      "restingBpm": 55.23484134674072,
+      "sleepHours": 6.95,
+      "steps": 8837
+    },
+    {
+      "date": "2020-02-17",
+      "restingBpm": 53.849595069885254,
+      "sleepHours": 4.816666666666666,
+      "steps": 10674
+    },
+    {
+      "date": "2020-02-18",
+      "restingBpm": 54.30708885192871,
+      "sleepHours": 6.483333333333333,
+      "steps": 10533
+    },
+    {
+      "date": "2020-02-19",
+      "restingBpm": 52.256792068481445,
+      "sleepHours": 5.866666666666666,
+      "steps": 18691
+    },
+    {
+      "date": "2020-02-20",
+      "restingBpm": 51.522735595703125,
+      "sleepHours": 5.3,
+      "steps": 7720
+    },
+    {
+      "date": "2020-02-21",
+      "restingBpm": 51.10006046295166,
+      "sleepHours": 4.383333333333334,
+      "steps": 17992
+    },
+    {
+      "date": "2020-02-22",
+      "restingBpm": 52.19623851776123,
+      "sleepHours": 6.3,
+      "steps": 15947
+    },
+    {
+      "date": "2020-02-23",
+      "restingBpm": 51.04134941101074,
+      "sleepHours": 6.833333333333333,
+      "steps": 12227
+    },
+    {
+      "date": "2020-02-24",
+      "restingBpm": 50.822875022888184,
+      "sleepHours": 5.25,
+      "steps": 7427
+    },
+    {
+      "date": "2020-02-25",
+      "restingBpm": 51.163947105407715,
+      "sleepHours": 4.4,
+      "steps": 7365
+    },
+    {
+      "date": "2020-02-26",
+      "restingBpm": 53.30293560028076,
+      "sleepHours": 4.933333333333334,
+      "steps": 12554
+    },
+    {
+      "date": "2020-02-27",
+      "restingBpm": 54.84496307373047,
+      "sleepHours": 5.316666666666666,
+      "steps": 19534
+    },
+    {
+      "date": "2020-02-28",
+      "restingBpm": 55.253294944763184,
+      "sleepHours": 5.3,
+      "steps": 12513
+    },
+    {
+      "date": "2020-02-29",
+      "restingBpm": 55.9315185546875,
+      "sleepHours": 6.033333333333333,
+      "steps": 21999
+    },
+    {
+      "date": "2020-03-02",
+      "restingBpm": 54.61709690093994,
+      "sleepHours": 6.1,
+      "steps": 11335
+    },
+    {
+      "date": "2020-03-03",
+      "restingBpm": 53.060065269470215,
+      "sleepHours": 6.233333333333333,
+      "steps": 10117
+    },
+    {
+      "date": "2020-03-04",
+      "restingBpm": 52.8782901763916,
+      "sleepHours": 5.0,
+      "steps": 13093
+    },
+    {
+      "date": "2020-03-05",
+      "restingBpm": 52.32710361480713,
+      "sleepHours": 5.966666666666667,
+      "steps": 20119
+    }
+  ],
+  "peer": [
+    {
+      "date": "2020-02-07",
+      "restingBpm": 45.44695472717285,
+      "sleepHours": 6.066666666666666,
+      "steps": 16075
+    },
+    {
+      "date": "2020-02-08",
+      "restingBpm": 46.844218254089355,
+      "sleepHours": 6.716666666666667,
+      "steps": 19941
+    },
+    {
+      "date": "2020-02-09",
+      "restingBpm": 48.77305030822754,
+      "sleepHours": 7.35,
+      "steps": 10319
+    },
+    {
+      "date": "2020-02-10",
+      "restingBpm": 47.9880485534668,
+      "sleepHours": 6.533333333333333,
+      "steps": 9845
+    },
+    {
+      "date": "2020-02-11",
+      "restingBpm": 47.226518630981445,
+      "sleepHours": 6.466666666666667,
+      "steps": 19587
+    },
+    {
+      "date": "2020-02-12",
+      "restingBpm": 46.475783348083496,
+      "sleepHours": 5.766666666666667,
+      "steps": 26750
+    },
+    {
+      "date": "2020-02-13",
+      "restingBpm": 46.49460315704346,
+      "sleepHours": 6.416666666666667,
+      "steps": 19540
+    },
+    {
+      "date": "2020-02-14",
+      "restingBpm": 46.02413368225098,
+      "sleepHours": 5.816666666666666,
+      "steps": 13895
+    },
+    {
+      "date": "2020-02-15",
+      "restingBpm": 47.39398193359375,
+      "sleepHours": 5.783333333333333,
+      "steps": 17449
+    },
+    {
+      "date": "2020-02-16",
+      "restingBpm": 50.02049160003662,
+      "sleepHours": 5.1,
+      "steps": 23982
+    },
+    {
+      "date": "2020-02-17",
+      "restingBpm": 48.11166572570801,
+      "sleepHours": 6.733333333333333,
+      "steps": 12872
+    },
+    {
+      "date": "2020-02-18",
+      "restingBpm": 47.61575126647949,
+      "sleepHours": 6.183333333333334,
+      "steps": 14934
+    },
+    {
+      "date": "2020-02-19",
+      "restingBpm": 46.5058708190918,
+      "sleepHours": 6.066666666666666,
+      "steps": 25436
+    },
+    {
+      "date": "2020-02-20",
+      "restingBpm": 48.14466667175293,
+      "sleepHours": 6.233333333333333,
+      "steps": 28029
+    },
+    {
+      "date": "2020-02-21",
+      "restingBpm": 48.56175518035889,
+      "sleepHours": 6.216666666666667,
+      "steps": 17634
+    },
+    {
+      "date": "2020-02-22",
+      "restingBpm": 51.05933380126953,
+      "sleepHours": 6.583333333333333,
+      "steps": 13643
+    },
+    {
+      "date": "2020-02-23",
+      "restingBpm": 52.17962646484375,
+      "sleepHours": 5.983333333333333,
+      "steps": 17558
+    },
+    {
+      "date": "2020-02-24",
+      "restingBpm": 50.31559658050537,
+      "sleepHours": 6.95,
+      "steps": 14370
+    },
+    {
+      "date": "2020-02-25",
+      "restingBpm": 47.915748596191406,
+      "sleepHours": 2.5,
+      "steps": 6731
+    },
+    {
+      "date": "2020-02-26",
+      "restingBpm": 46.962928771972656,
+      "sleepHours": 6.666666666666667,
+      "steps": 21897
+    },
+    {
+      "date": "2020-02-27",
+      "restingBpm": 49.073957443237305,
+      "sleepHours": 6.133333333333334,
+      "steps": 31147
+    },
+    {
+      "date": "2020-02-28",
+      "restingBpm": 47.86138916015625,
+      "sleepHours": 3.933333333333333,
+      "steps": 6665
+    },
+    {
+      "date": "2020-02-29",
+      "restingBpm": 46.98758506774902,
+      "sleepHours": 7.333333333333333,
+      "steps": 27295
+    },
+    {
+      "date": "2020-03-02",
+      "restingBpm": 45.150108337402344,
+      "sleepHours": 6.933333333333334,
+      "steps": 23021
+    },
+    {
+      "date": "2020-03-03",
+      "restingBpm": 46.510443687438965,
+      "sleepHours": 6.2,
+      "steps": 23647
+    },
+    {
+      "date": "2020-03-04",
+      "restingBpm": 46.98776435852051,
+      "sleepHours": 7.45,
+      "steps": 17096
+    },
+    {
+      "date": "2020-03-05",
+      "restingBpm": 46.835208892822266,
+      "sleepHours": 6.816666666666666,
+      "steps": 15797
+    }
+  ]
+}

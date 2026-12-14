@@ -1,0 +1,45 @@
+# Local authorization, device profiles, media, and generated packages
+.private/
+.env
+.env.*
+*.env
+*.local
+*.key
+*.pem
+*.p12
+*.pfx
+*.aix
+.aix/
+*.onnx
+*.pcm
+*.wav
+*.mp4
+*.mov
+*.zip
+*.log
+*.tap
+node_modules/
+__pycache__/
+*.pyc
+.DS_Store
+
+# Local planning documents, original release evidence and workspace links
+/AGENTS.md
+/README.md
+/threads.json
+/baseline/
+/contracts/
+/review/
+/handoff/*
+!/handoff/R3.24/
+/handoff/R3.24/*
+!/handoff/R3.24/镜片构建.sha256
+/交付/*
+!/交付/SHA256SUMS
+
+# Historical comparison and review tools rely on local-only snapshots
+/tools/baseline.py
+/tools/build-p11.mjs
+/tools/check-p[0-9][0-9]*.mjs
+/tools/review-wearable*.mjs
+/tools/sync-p*.mjs

@@ -1,0 +1,404 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src 'none'"
+    />
+    <title>鲸遇 · 镜片交互预览</title>
+    <style>
+      :root {
+        color-scheme: light dark;
+        --ink: var(--foreground, light-dark(#16312d, #e8f1ee));
+        --soft: var(--muted-foreground, light-dark(#526660, #a6b8b1));
+        --line: var(--border, light-dark(#d8e2df, #344440));
+        --mint: light-dark(#0a6252, #88e7bf);
+        --wash: light-dark(#e3f3ec, #103d34);
+        font-family: var(--font-sans, system-ui, sans-serif);
+        color: var(--ink);
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        font-size: 14px;
+      }
+      main {
+        width: 100%;
+        max-width: 800px;
+        margin: auto;
+      }
+      button,
+      select,
+      input {
+        font: inherit;
+        color: inherit;
+      }
+      button,
+      select {
+        cursor: pointer;
+        white-space: nowrap;
+        line-height: 1.25;
+        border: 1px solid var(--line);
+        border-radius: 9px;
+        background: transparent;
+        padding: 8px 12px;
+        transition:
+          background 0.14s,
+          color 0.14s;
+      }
+      button:focus-visible,
+      select:focus-visible,
+      input:focus-visible,
+      canvas:focus-visible {
+        outline: 2px solid var(--mint);
+        outline-offset: 3px;
+      }
+      button:hover,
+      button[aria-pressed='true'] {
+        color: var(--mint);
+        background: var(--wash);
+        border-color: transparent;
+      }
+      button:active {
+        transform: translateY(1px);
+      }
+      button:disabled {
+        cursor: default;
+        opacity: 0.45;
+      }
+      nav {
+        display: grid;
+        grid-template-columns: repeat(6, minmax(0, 1fr));
+        gap: 4px;
+        padding: 1px 0 9px;
+      }
+      nav button {
+        border: 0;
+        padding: 9px 0;
+        font-size: 14px;
+        color: var(--soft);
+      }
+      nav button[aria-pressed='true'] {
+        font-weight: 650;
+      }
+      nav small {
+        font: 500 11px var(--font-mono, monospace);
+        opacity: 0.76;
+        margin-right: 5px;
+      }
+      #frame {
+        position: relative;
+        overflow: hidden;
+        background: #030806;
+        border: 1px solid #1a2a24;
+        border-radius: var(--radius, 16px);
+        padding: 12px 16px 13px;
+        color: #d2eae0;
+      }
+      #frame:before {
+        position: absolute;
+        content: '';
+        inset: 0;
+        background: radial-gradient(ellipse at center, #0e261d, transparent 71%);
+        opacity: 0.45;
+        pointer-events: none;
+      }
+      #tools,
+      #readout,
+      .line {
+        position: relative;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 6px;
+        flex-wrap: wrap;
+      }
+      #tools,
+      #readout {
+        min-height: 26px;
+        font-size: 12px;
+        color: #95b6a9;
+      }
+      #tools span {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        font-weight: 500;
+        color: #d1ede0;
+      }
+      #tools span:before {
+        content: '';
+        width: 6px;
+        height: 6px;
+        background: #69ebb0;
+        box-shadow: 0 0 10px #389064;
+        border-radius: 50%;
+      }
+      #tools button,
+      #readout button {
+        font-size: 12px;
+        color: #b3d3c5;
+        padding: 4px 8px;
+        background: transparent;
+        border-color: #2b4037;
+        border-radius: 6px;
+      }
+      #tools button:hover,
+      #readout button:hover,
+      #tools button[aria-pressed='true'] {
+        color: #b6f8d4;
+        background: #13372a;
+      }
+      #tools button[aria-pressed='true'] {
+        border-color: #265b43;
+      }
+      #tools div,
+      #readout div {
+        display: flex;
+        gap: 6px;
+      }
+      #readout span {
+        font-variant-numeric: tabular-nums;
+        color: #aac4b9;
+      }
+      #glass {
+        position: relative;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        margin: 10px auto;
+        width: 100%;
+        max-width: 480px;
+        background: black;
+        border-radius: 8px;
+        box-shadow: 0 0 0 1px #112c20;
+      }
+      canvas {
+        display: block;
+        width: 100%;
+        max-width: 480px;
+        height: auto;
+        cursor: pointer;
+        border-radius: 8px;
+      }
+      #keys {
+        display: grid;
+        grid-template-columns: 1fr 1.3fr 1fr 1.15fr;
+        gap: 8px;
+        margin: 12px 0;
+      }
+      #keys button {
+        padding: 11px 4px;
+        font-size: 14px;
+      }
+      #keys button b {
+        margin-right: 8px;
+        font-size: 14px;
+        line-height: 1;
+      }
+      #keys [data-key='Enter'],
+      .primary {
+        background: var(--mint);
+        border-color: transparent;
+        color: light-dark(#fff, #102d24);
+        font-weight: 620;
+      }
+      #keys [data-key='Enter']:hover,
+      .primary:hover {
+        filter: brightness(1.08);
+      }
+      #quick {
+        display: flex;
+        gap: 5px;
+        flex-wrap: wrap;
+        align-items: center;
+        margin: 4px 0 10px;
+      }
+      .roles {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        width: 100%;
+        border-bottom: 1px solid var(--line);
+        padding-bottom: 6px;
+      }
+      #quick .roles button {
+        font-weight: 600;
+      }
+      #quick button {
+        border: 0;
+        font-size: 13px;
+        padding: 6px 10px;
+      }
+      #quick small,
+      #extras small {
+        color: var(--soft);
+        font-size: 12px;
+      }
+      #extras {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 7px;
+        align-items: center;
+        margin: 8px 0;
+        font-size: 13px;
+      }
+      #rail {
+        width: 100%;
+        height: 43px;
+        position: relative;
+        overflow: hidden;
+        cursor: ew-resize;
+        border-radius: 12px;
+        display: grid;
+        place-items: center;
+        color: var(--mint);
+        background: var(--wash);
+        user-select: none;
+        -webkit-user-select: none;
+        touch-action: none;
+        font-size: 14px;
+        font-weight: 550;
+        letter-spacing: 0.06em;
+      }
+      #rail[data-grab]::after {
+        content: '';
+        position: absolute;
+        top: 3px;
+        bottom: 3px;
+        left: clamp(3px, calc(var(--cursor) - 5px), calc(100% - 12px));
+        border-radius: 8px;
+        width: 9px;
+        background: var(--mint);
+      }
+      #extras:empty {
+        display: none;
+      }
+      #extras button,
+      #extras select {
+        padding: 7px 10px;
+      }
+      input {
+        min-width: 95px;
+        flex: 1;
+        border: 1px solid var(--line);
+        border-radius: 9px;
+        padding: 8px;
+        background: transparent;
+      }
+      #note {
+        font-size: 13px;
+        color: var(--soft);
+        line-height: 1.6;
+        min-height: 2em;
+        margin: 9px 0 0;
+      }
+      #note strong {
+        font-weight: 550;
+        color: var(--ink);
+      }
+      #tools button,
+      #readout button,
+      button,
+      select,
+      input {
+        touch-action: manipulation;
+      }
+      [hidden] {
+        display: none !important;
+      }
+      @media (max-width: 520px) {
+        nav {
+          gap: 3px;
+        }
+        nav small {
+          display: none;
+        }
+        nav button {
+          font-size: 13px;
+          padding: 9px 0;
+        }
+        #frame {
+          padding: 10px;
+        }
+        #tools div,
+        #readout div {
+          gap: 4px;
+        }
+        #tools button,
+        #readout button {
+          padding: 5px;
+          font-size: 11px;
+        }
+        #keys {
+          gap: 5px;
+        }
+        #keys button {
+          font-size: 13px;
+        }
+        #keys button b {
+          margin-right: 4px;
+        }
+        #quick button {
+          padding: 6px 8px;
+        }
+        #note {
+          font-size: 12px;
+        }
+      }
+      @media (max-width: 340px) {
+        nav {
+          grid-template-columns: repeat(3, 1fr);
+        }
+        #keys button b {
+          display: none;
+        }
+      }
+    </style>
+  </head>
+  <body data-start="intro" data-height="352">
+    <main>
+      <nav aria-label="逐级预览" id="chapters"></nav>
+      <section id="frame" aria-label="鲸遇离线模拟镜片">
+        <div id="tools">
+          <span id="scene" aria-live="polite">鲸遇</span>
+          <div>
+            <button data-height="352">480 × 352</button><button data-height="168">480 × 168</button>
+          </div>
+        </div>
+        <div id="glass">
+          <canvas
+            width="480"
+            height="352"
+            id="lens"
+            tabindex="0"
+            aria-label="轻点模拟镜片"
+          ></canvas>
+        </div>
+        <div id="readout">
+          <span id="meter">离线模拟 · 待审</span>
+          <div>
+            <button id="restart">回放</button><button id="pause">暂停</button
+            ><button id="mute">开启声音</button>
+          </div>
+        </div>
+      </section>
+      <div id="keys">
+        <button data-key="ArrowUp"><b>↑</b>上滑</button>
+        <button data-key="Enter"><b>●</b>轻点</button>
+        <button data-key="ArrowDown"><b>↓</b>下滑</button>
+        <button data-key="Backspace"><b>••</b>双击</button>
+      </div>
+      <div id="quick" aria-label="跳到指定画面"></div>
+      <div id="extras"></div>
+      <p id="note"></p>
+    </main>
+    <script>
+      'use strict';
+      /* INLINE */
+    </script>
+  </body>
+</html>
